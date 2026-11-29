@@ -1,0 +1,481 @@
+@charset "UTF-8";
+
+/* my own css for CertTrack
+   it's linked after bootstrap so it can change bootstrap's styles
+   colours (same family as my assignment 1 and 2):
+   #0B1F33 navy, #1F4E79 blue, #4F81BD light blue, #D9E6F2 pale blue,
+   #F7F9FC off-white, #F2B134 gold */
+
+/* ---------- page layout ---------- */
+/* this keeps the footer at the bottom on short pages
+   without making it "fixed" (a fixed footer covers the last cards) */
+html {
+    overflow-y: scroll;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: #F7F9FC;
+    color: #0B1F33;
+    font-family: "Segoe UI", Verdana, Geneva, Arial, sans-serif;
+}
+
+.site-main {
+    flex: 1;
+}
+
+h1, h2, h3 {
+    font-weight: bold;
+}
+
+/* ---------- navbar ---------- */
+.site-header {
+    background: linear-gradient(90deg, #0B1F33 0%, #1F4E79 100%);
+    border-bottom: 4px solid #F2B134;
+}
+
+.site-header .navbar {
+    padding-top: 14px;
+    padding-bottom: 14px;
+}
+
+.navbar-brand {
+    font-size: 26px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.brand-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background-color: #F2B134;
+    color: #0B1F33;
+    font-size: 20px;
+}
+
+.brand-accent {
+    color: #F2B134;
+}
+
+.site-header .nav-link {
+    color: #D9E6F2;
+    font-weight: 600;
+    margin-left: 6px;
+    padding: 8px 14px !important;
+    border-radius: 30px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.site-header .nav-link:hover {
+    color: white;
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+/* the link for the page you're on */
+.site-header .nav-link.active {
+    color: #0B1F33 !important;
+    background-color: #F2B134;
+}
+
+/* ---------- home page ---------- */
+.hero {
+    background: linear-gradient(135deg, #0B1F33 0%, #1F4E79 60%, #4F81BD 100%);
+    color: white;
+    padding: 70px 0;
+}
+
+.hero-kicker {
+    color: #F2B134;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 14px;
+}
+
+.hero-title {
+    font-size: 44px;
+    line-height: 1.15;
+    margin-bottom: 20px;
+}
+
+.hero-text {
+    font-size: 18px;
+    color: #D9E6F2;
+    max-width: 600px;
+}
+
+.hero-buttons .btn {
+    margin: 8px 10px 0 0;
+    border-radius: 30px;
+    font-weight: 600;
+}
+
+.stats-panel {
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    padding: 25px;
+}
+
+.stat {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.stat:last-child {
+    border-bottom: none;
+}
+
+.stat-number {
+    font-size: 40px;
+    font-weight: bold;
+    color: #F2B134;
+}
+
+.stat-label {
+    color: #D9E6F2;
+    font-size: 16px;
+}
+
+.section-title {
+    text-align: center;
+    margin: 50px 0 30px;
+    color: #0B1F33;
+}
+
+.section-title::after {
+    content: "";
+    display: block;
+    width: 70px;
+    height: 4px;
+    margin: 12px auto 0;
+    background-color: #F2B134;
+    border-radius: 2px;
+}
+
+.feature-card {
+    height: 100%;
+    background-color: white;
+    border-radius: 14px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(11, 31, 51, 0.08);
+    border-top: 4px solid #4F81BD;
+    transition: transform 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+}
+
+.feature-icon {
+    font-size: 34px;
+    color: #1F4E79;
+    margin-bottom: 12px;
+}
+
+.feature-card h3 {
+    font-size: 20px;
+}
+
+.how-it-works {
+    margin-bottom: 60px;
+}
+
+.step {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background-color: #D9E6F2;
+    border-radius: 14px;
+    padding: 20px;
+    height: 100%;
+}
+
+.step p {
+    margin: 0;
+}
+
+.step-number {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: #1F4E79;
+    color: white;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+/* ---------- title banner on the other pages ---------- */
+.page-banner {
+    background: linear-gradient(90deg, #1F4E79 0%, #4F81BD 100%);
+    color: white;
+    padding: 35px 0;
+}
+
+.page-banner h1 {
+    font-size: 32px;
+}
+
+.page-banner p {
+    margin: 0;
+    color: #D9E6F2;
+}
+
+.page-section {
+    padding-top: 35px;
+    padding-bottom: 50px;
+}
+
+/* ---------- certifications list page ---------- */
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.cert-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 4px 14px rgba(11, 31, 51, 0.08);
+    border-left: 5px solid #1F4E79;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.cert-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(11, 31, 51, 0.15);
+}
+
+.cert-card-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.badge {
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 20px;
+}
+
+.category-badge {
+    background-color: #D9E6F2;
+    color: #1F4E79;
+}
+
+.status-earned {
+    background-color: #D7F2E0;
+    color: #1B6B3A;
+}
+
+.status-progress {
+    background-color: #FDF0D2;
+    color: #8A5A00;
+}
+
+.status-expired {
+    background-color: #F8DADA;
+    color: #9B2121;
+}
+
+.cert-name {
+    font-size: 20px;
+    margin-bottom: 4px;
+}
+
+.cert-provider {
+    color: #4F81BD;
+    font-weight: 600;
+}
+
+.cert-description {
+    color: #3c4a5a;
+    font-size: 15px;
+}
+
+.cert-details {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 18px;
+    font-size: 14px;
+}
+
+.cert-details li {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px dashed #D9E6F2;
+}
+
+.cert-details span {
+    color: #6b7785;
+}
+
+/* pushes the buttons to the bottom of each card so they line up */
+.cert-actions {
+    margin-top: auto;
+    display: flex;
+    gap: 10px;
+}
+
+.empty-state {
+    text-align: center;
+    background-color: white;
+    border-radius: 14px;
+    padding: 50px 20px;
+    box-shadow: 0 4px 14px rgba(11, 31, 51, 0.08);
+}
+
+.empty-state i {
+    font-size: 50px;
+    color: #4F81BD;
+    margin-bottom: 15px;
+}
+
+/* ---------- add and edit forms ---------- */
+.form-card {
+    max-width: 900px;
+    margin: 0 auto;
+    background-color: white;
+    border-radius: 14px;
+    padding: 30px;
+    box-shadow: 0 4px 14px rgba(11, 31, 51, 0.08);
+    border-top: 5px solid #F2B134;
+}
+
+.form-label {
+    font-weight: 600;
+    color: #1F4E79;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #4F81BD;
+    box-shadow: 0 0 0 0.2rem rgba(79, 129, 189, 0.25);
+}
+
+.form-buttons {
+    margin-top: 25px;
+    display: flex;
+    gap: 10px;
+}
+
+/* changing bootstrap's blue buttons to my colours */
+.btn-primary {
+    background-color: #1F4E79;
+    border-color: #1F4E79;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: #0B1F33;
+    border-color: #0B1F33;
+}
+
+.btn-outline-primary {
+    color: #1F4E79;
+    border-color: #1F4E79;
+}
+
+.btn-outline-primary:hover {
+    background-color: #1F4E79;
+    border-color: #1F4E79;
+}
+
+/* ---------- error page ---------- */
+.error-box {
+    max-width: 700px;
+    margin: 0 auto;
+    background-color: white;
+    border-radius: 14px;
+    padding: 40px;
+    box-shadow: 0 4px 14px rgba(11, 31, 51, 0.08);
+}
+
+.error-icon {
+    font-size: 50px;
+    color: #F2B134;
+    margin-bottom: 15px;
+}
+
+.error-stack {
+    margin-top: 20px;
+    text-align: left;
+    font-size: 12px;
+    white-space: pre-wrap;
+    color: #6b7785;
+}
+
+/* ---------- footer ---------- */
+.site-footer {
+    background-color: #0B1F33;
+    color: #D9E6F2;
+    padding: 22px 0;
+    border-top: 4px solid #F2B134;
+}
+
+.footer-brand {
+    font-weight: bold;
+    color: white;
+    margin-right: 10px;
+}
+
+.footer-brand i {
+    color: #F2B134;
+}
+
+.footer-tagline {
+    font-size: 14px;
+}
+
+.site-footer a {
+    color: #D9E6F2;
+    font-size: 20px;
+    margin-right: 14px;
+    transition: color 0.3s;
+}
+
+.site-footer a:hover {
+    color: #F2B134;
+}
+
+.footer-copy {
+    font-size: 14px;
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 768px) {
+    .hero {
+        padding: 45px 0;
+    }
+
+    .hero-title {
+        font-size: 32px;
+    }
+
+    .site-header .nav-link {
+        margin: 4px 0 0;
+    }
+}

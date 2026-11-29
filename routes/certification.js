@@ -116,4 +116,18 @@ router.post('/edit/:id', async (req, res, next) => {
 
 /* Delete */
 
+// deletes the certification with this _id
+// the "are you sure?" pop-up happens before this, in public/Script/app.js
+router.get('/delete/:id', async (req, res, next) => {
+  try {
+    let id = req.params.id;
+    await Certification.deleteOne({ _id: id });
+    res.redirect('/certifications');
+  }
+  catch (err) {
+    console.log(err);
+    next(err);
+  }
+});
+
 module.exports = router;
