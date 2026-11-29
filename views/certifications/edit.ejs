@@ -1,0 +1,79 @@
+<%- include('../partials/header.ejs') %>
+<%- include('../partials/main_nav.ejs') %>
+
+<%
+  // date inputs need the date as YYYY-MM-DD so they can be filled in
+  function inputDate(d) {
+    if (!d) { return ''; }
+    return new Date(d).toISOString().substring(0, 10);
+  }
+%>
+
+<!-- page title -->
+<section class="page-banner">
+  <div class="container">
+    <h1><i class="fa-solid fa-pen-to-square"></i> Edit Certification</h1>
+    <p>Update the details of <strong><%= cert.name %></strong>.</p>
+  </div>
+</section>
+
+<section class="container page-section">
+  <div class="form-card">
+    <!-- same form as add.ejs, but everything is already filled in -->
+    <form method="POST" action="/certifications/edit/<%= cert._id %>">
+      <div class="row g-3">
+        <div class="col-md-8">
+          <label for="name" class="form-label">Certification name *</label>
+          <input type="text" class="form-control" id="name" name="name" value="<%= cert.name %>" required>
+        </div>
+        <div class="col-md-4">
+          <label for="category" class="form-label">Category *</label>
+          <select class="form-select" id="category" name="category" required>
+            <% for (let i = 0; i < categories.length; i++) { %>
+              <option value="<%= categories[i] %>" <% if (cert.category == categories[i]) { %>selected<% } %>><%= categories[i] %></option>
+            <% } %>
+          </select>
+        </div>
+
+        <div class="col-md-8">
+          <label for="provider" class="form-label">Provider *</label>
+          <input type="text" class="form-control" id="provider" name="provider" value="<%= cert.provider %>" required>
+        </div>
+        <div class="col-md-4">
+          <label for="status" class="form-label">Status *</label>
+          <select class="form-select" id="status" name="status" required>
+            <% for (let i = 0; i < statuses.length; i++) { %>
+              <option value="<%= statuses[i] %>" <% if (cert.status == statuses[i]) { %>selected<% } %>><%= statuses[i] %></option>
+            <% } %>
+          </select>
+        </div>
+
+        <div class="col-md-4">
+          <label for="dateEarned" class="form-label">Date earned *</label>
+          <input type="date" class="form-control" id="dateEarned" name="dateEarned" value="<%= inputDate(cert.dateEarned) %>" required>
+        </div>
+        <div class="col-md-4">
+          <label for="expiryDate" class="form-label">Expiry date</label>
+          <input type="date" class="form-control" id="expiryDate" name="expiryDate" value="<%= inputDate(cert.expiryDate) %>">
+          <div class="form-text">Leave empty if it never expires.</div>
+        </div>
+        <div class="col-md-4">
+          <label for="credentialId" class="form-label">Credential ID</label>
+          <input type="text" class="form-control" id="credentialId" name="credentialId" value="<%= cert.credentialId %>">
+        </div>
+
+        <div class="col-12">
+          <label for="description" class="form-label">Description</label>
+          <textarea class="form-control" id="description" name="description" rows="3"><%= cert.description %></textarea>
+        </div>
+      </div>
+
+      <div class="form-buttons">
+        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Update</button>
+        <a href="/certifications" class="btn btn-outline-secondary"><i class="fa-solid fa-xmark"></i> Cancel</a>
+      </div>
+    </form>
+  </div>
+</section>
+
+<%- include('../partials/footer.ejs') %>

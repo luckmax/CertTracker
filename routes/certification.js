@@ -72,6 +72,48 @@ router.post('/add', async (req, res, next) => {
 
 /* Update */
 
+// shows the edit form with the certification's info already filled in
+router.get('/edit/:id', async (req, res, next) => {
+  try {
+    const id = req.params.id;   // the _id from the link
+    const certToEdit = await Certification.findById(id);
+    res.render('certifications/edit', {
+      title: 'Edit Certification',
+      cert: certToEdit,
+      categories: categories,
+      statuses: statuses
+    });
+  }
+  catch (err) {
+    console.log(err);
+    next(err);
+  }
+});
+
+// saves the changes to the same certification
+router.post('/edit/:id', async (req, res, next) => {
+  try {
+    let id = req.params.id;
+    let updatedCertification = Certification({
+      "_id": id,
+      "name": req.body.name,
+      "provider": req.body.provider,
+      "category": req.body.category,
+      "status": req.body.status,
+      "dateEarned": req.body.dateEarned,
+      "expiryDate": req.body.expiryDate || null,
+      "credentialId": req.body.credentialId,
+      "description": req.body.description
+    });
+    await Certification.findByIdAndUpdate(id, updatedCertification);
+    res.redirect('/certifications');
+  }
+  catch (err) {
+    console.log(err);
+    next(err);
+  }
+});
+
 /* Delete */
 
 module.exports = router;
