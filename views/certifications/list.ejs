@@ -1,0 +1,90 @@
+<%- include('../partials/header.ejs') %>
+<%- include('../partials/main_nav.ejs') %>
+
+<%
+  // shows a date like "Nov 24, 2026" instead of the long default date
+  function showDate(d) {
+    if (!d) { return '—'; }
+    return new Date(d).toLocaleDateString('en-CA', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
+  }
+%>
+
+<!-- page title -->
+<section class="page-banner">
+  <div class="container">
+    <h1><i class="fa-solid fa-table-list"></i> Certification Directory</h1>
+    <p>Every certification saved in the database (<%= CertList.length %> total).</p>
+  </div>
+</section>
+
+<section class="container page-section">
+
+  <!-- shows an error if the database didn't load -->
+  <% if (typeof error !== 'undefined') { %>
+    <div class="alert alert-danger"><%= error %></div>
+  <% } %>
+
+  <!-- add button -->
+  <div class="toolbar">
+    <a href="/certifications/add" class="btn btn-primary"><i class="fa-solid fa-circle-plus"></i> Add Certification</a>
+  </div>
+
+  <% if (CertList.length == 0) { %>
+    <!-- shows this when there's nothing in the database yet -->
+    <div class="empty-state">
+      <i class="fa-regular fa-folder-open"></i>
+      <h2>No certifications yet</h2>
+      <p>Add your first certification to start your directory.</p>
+      <a href="/certifications/add" class="btn btn-primary">Add Certification</a>
+    </div>
+  <% } else { %>
+    <!-- one card for each certification -->
+    <div class="row g-4">
+      <% for (let count = 0; count < CertList.length; count++) { %>
+        <div class="col-md-6 col-xl-4">
+          <article class="cert-card">
+            <div class="cert-card-top">
+              <span class="badge category-badge"><%= CertList[count].category %></span>
+              <!-- the status badge changes colour -->
+              <% if (CertList[count].status == 'Earned') { %>
+                <span class="badge status-badge status-earned"><i class="fa-solid fa-circle-check"></i> Earned</span>
+              <% } else if (CertList[count].status == 'In Progress') { %>
+                <span class="badge status-badge status-progress"><i class="fa-solid fa-hourglass-half"></i> In Progress</span>
+              <% } else { %>
+                <span class="badge status-badge status-expired"><i class="fa-solid fa-circle-xmark"></i> <%= CertList[count].status %></span>
+              <% } %>
+            </div>
+
+            <h2 class="cert-name"><%= CertList[count].name %></h2>
+            <p class="cert-provider"><i class="fa-solid fa-building"></i> <%= CertList[count].provider %></p>
+
+            <% if (CertList[count].description) { %>
+              <p class="cert-description"><%= CertList[count].description %></p>
+            <% } %>
+
+            <ul class="cert-details">
+              <li><span>Date earned</span><strong><%= showDate(CertList[count].dateEarned) %></strong></li>
+              <li><span>Expires</span><strong><%= CertList[count].expiryDate ? showDate(CertList[count].expiryDate) : 'No expiry' %></strong></li>
+              <% if (CertList[count].credentialId) { %>
+                <li><span>Credential ID</span><strong><%= CertList[count].credentialId %></strong></li>
+              <% } %>
+            </ul>
+
+            <!-- edit and delete use the certification's _id in the link -->
+            <div class="cert-actions">
+              <a href="/certifications/edit/<%= CertList[count]._id %>" class="btn btn-outline-primary btn-sm">
+                <i class="fa-solid fa-pen-to-square"></i> Edit
+              </a>
+              <!-- btn-delete is what my js looks for to show the "are you sure" pop-up -->
+              <a href="/certifications/delete/<%= CertList[count]._id %>" class="btn btn-outline-danger btn-sm btn-delete">
+                <i class="fa-solid fa-trash-can"></i> Delete
+              </a>
+            </div>
+          </article>
+        </div>
+      <% } %>
+    </div>
+  <% } %>
+</section>
+
+<%- include('../partials/footer.ejs') %>
