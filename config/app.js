@@ -9,6 +9,22 @@ var usersRouter = require('../routes/users');
 
 var app = express();
 
+
+// connect to my MongoDB Atlas database
+let mongoose = require('mongoose');
+let DB = require('./db');   // gets the link from db.js
+
+mongoose.connect(DB.URI);
+let mongoDB = mongoose.connection;
+
+// shows an error if it can't connect
+mongoDB.on('error', console.error.bind(console, 'Connection Error:'));
+
+// shows this message once it connects
+mongoDB.once('open', () => {
+  console.log('Connected to MongoDB Atlas');
+});
+
 // view engine setup
 app.set('views', path.join(__dirname, '../views'));
 app.set('view engine', 'ejs');
