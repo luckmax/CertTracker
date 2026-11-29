@@ -4,7 +4,7 @@
    it's linked after bootstrap so it can change bootstrap's styles
    colours (same family as my assignment 1 and 2):
    #0B1F33 navy, #1F4E79 blue, #4F81BD light blue, #D9E6F2 pale blue,
-   #F7F9FC off-white, #F2B134 gold */
+   #F7F9FC off-white, #E75D2A gold */
 
 /* ---------- page layout ---------- */
 /* this keeps the footer at the bottom on short pages
@@ -33,7 +33,7 @@ h1, h2, h3 {
 /* ---------- navbar ---------- */
 .site-header {
     background: linear-gradient(90deg, #0B1F33 0%, #1F4E79 100%);
-    border-bottom: 4px solid #F2B134;
+    border-bottom: 4px solid #E75D2A;
 }
 
 .site-header .navbar {
@@ -55,13 +55,13 @@ h1, h2, h3 {
     height: 40px;
     margin-right: 6px;
     border-radius: 50%;
-    background-color: #F2B134;
+    background-color: #E75D2A;
     color: #0B1F33;
     font-size: 20px;
 }
 
 .brand-accent {
-    color: #F2B134;
+    color: #E75D2A;
 }
 
 .site-header .nav-link {
@@ -81,7 +81,7 @@ h1, h2, h3 {
 /* the link for the page you're on */
 .site-header .nav-link.active {
     color: #0B1F33 !important;
-    background-color: #F2B134;
+    background-color: #E75D2A;
 }
 
 /* ---------- home page ---------- */
@@ -92,7 +92,7 @@ h1, h2, h3 {
 }
 
 .hero-kicker {
-    color: #F2B134;
+    color: #E75D2A;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -139,7 +139,7 @@ h1, h2, h3 {
 .stat-number {
     font-size: 40px;
     font-weight: bold;
-    color: #F2B134;
+    color: #E75D2A;
 }
 
 .stat-label {
@@ -159,7 +159,7 @@ h1, h2, h3 {
     width: 70px;
     height: 4px;
     margin: 12px auto 0;
-    background-color: #F2B134;
+    background-color: #E75D2A;
     border-radius: 2px;
 }
 
@@ -362,7 +362,7 @@ h1, h2, h3 {
     border-radius: 14px;
     padding: 30px;
     box-shadow: 0 4px 14px rgba(11, 31, 51, 0.08);
-    border-top: 5px solid #F2B134;
+    border-top: 5px solid #E75D2A;
 }
 
 .form-label {
@@ -416,7 +416,7 @@ h1, h2, h3 {
 
 .error-icon {
     font-size: 50px;
-    color: #F2B134;
+    color: #E75D2A;
     margin-bottom: 15px;
 }
 
@@ -433,7 +433,7 @@ h1, h2, h3 {
     background-color: #0B1F33;
     color: #D9E6F2;
     padding: 22px 0;
-    border-top: 4px solid #F2B134;
+    border-top: 4px solid #E75D2A;
 }
 
 .footer-brand {
@@ -443,7 +443,7 @@ h1, h2, h3 {
 }
 
 .footer-brand i {
-    color: #F2B134;
+    color: #E75D2A;
 }
 
 .footer-tagline {
@@ -458,7 +458,7 @@ h1, h2, h3 {
 }
 
 .site-footer a:hover {
-    color: #F2B134;
+    color: #E75D2A;
 }
 
 .footer-copy {
