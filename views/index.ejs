@@ -1,11 +1,96 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <title><%= title %></title>
-    <link rel='stylesheet' href='/stylesheets/style.css' />
-  </head>
-  <body>
-    <h1><%= title %></h1>
-    <p>Welcome to <%= title %></p>
-  </body>
-</html>
+<%- include('partials/header.ejs') %>
+<%- include('partials/main_nav.ejs') %>
+
+<!-- top part of the home page -->
+<section class="hero">
+  <div class="container">
+    <div class="row align-items-center gy-4">
+      <div class="col-lg-7">
+        <p class="hero-kicker"><i class="fa-solid fa-shield-halved"></i> Personal certification directory</p>
+        <h1 class="hero-title">All your certifications.<br>One organized place.</h1>
+        <p class="hero-text">
+          CertTrack is an online directory for keeping track of every certification you earn,
+          from IT and cloud certs to safety and first aid training. Save who gave it,
+          when you got it and when it expires, so you always know what's up to date.
+        </p>
+        <div class="hero-buttons">
+          <a href="/certifications" class="btn btn-light btn-lg"><i class="fa-solid fa-list"></i> Browse Directory</a>
+          <a href="/certifications/add" class="btn btn-outline-light btn-lg"><i class="fa-solid fa-circle-plus"></i> Add Certification</a>
+        </div>
+      </div>
+      <!-- numbers from the database (counted in routes/index.js) -->
+      <div class="col-lg-5">
+        <div class="stats-panel">
+          <div class="stat">
+            <span class="stat-number"><%= stats.total %></span>
+            <span class="stat-label">Total certifications</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number"><%= stats.earned %></span>
+            <span class="stat-label">Earned</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number"><%= stats.inProgress %></span>
+            <span class="stat-label">In progress</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- what you can do on the site -->
+<section class="container features">
+  <h2 class="section-title">What you can do</h2>
+  <div class="row g-4">
+    <div class="col-md-6 col-lg-3">
+      <div class="feature-card">
+        <i class="fa-solid fa-circle-plus feature-icon"></i>
+        <h3>Add</h3>
+        <p>Save a new certification with who gave it, the category, dates and credential ID.</p>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+      <div class="feature-card">
+        <i class="fa-solid fa-table-list feature-icon"></i>
+        <h3>Browse</h3>
+        <p>See every certification in the directory, with a status for each one.</p>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+      <div class="feature-card">
+        <i class="fa-solid fa-pen-to-square feature-icon"></i>
+        <h3>Update</h3>
+        <p>Change the details when you renew a certification or finish one you started.</p>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+      <div class="feature-card">
+        <i class="fa-solid fa-trash-can feature-icon"></i>
+        <h3>Delete</h3>
+        <p>Remove old ones, with a pop-up first so nothing gets deleted by accident.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- how it works in 3 steps -->
+<section class="container how-it-works">
+  <h2 class="section-title">How it works</h2>
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="step"><span class="step-number">1</span>
+        <p><strong>Add a certification</strong> using the form.</p></div>
+    </div>
+    <div class="col-md-4">
+      <div class="step"><span class="step-number">2</span>
+        <p><strong>It gets saved</strong> in a MongoDB Atlas database in the cloud.</p></div>
+    </div>
+    <div class="col-md-4">
+      <div class="step"><span class="step-number">3</span>
+        <p><strong>View, edit or delete</strong> it any time from the directory.</p></div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer.ejs') %>
