@@ -1,0 +1,79 @@
+<%- include('../partials/header.ejs') %>
+<%- include('../partials/main_nav.ejs') %>
+
+<!-- page title -->
+<section class="page-banner">
+  <div class="container">
+    <h1><i class="fa-solid fa-circle-plus"></i> Add a Certification</h1>
+    <p>Fill in the form to add a new certification to the directory.</p>
+  </div>
+</section>
+
+<section class="container page-section">
+  <div class="form-card">
+
+    <!-- shows an error if saving didn't work -->
+    <% if (typeof error !== 'undefined') { %>
+      <div class="alert alert-danger"><%= error %></div>
+    <% } %>
+
+    <!-- each input's "name" matches a field in my model -->
+    <form method="POST" action="/certifications/add">
+      <div class="row g-3">
+        <div class="col-md-8">
+          <label for="name" class="form-label">Certification name *</label>
+          <input type="text" class="form-control" id="name" name="name" placeholder="AWS Certified Cloud Practitioner" required>
+        </div>
+        <div class="col-md-4">
+          <label for="category" class="form-label">Category *</label>
+          <select class="form-select" id="category" name="category" required>
+            <% for (let i = 0; i < categories.length; i++) { %>
+              <option value="<%= categories[i] %>"><%= categories[i] %></option>
+            <% } %>
+          </select>
+        </div>
+
+        <div class="col-md-8">
+          <label for="provider" class="form-label">Provider *</label>
+          <input type="text" class="form-control" id="provider" name="provider" placeholder="Amazon Web Services" required>
+        </div>
+        <div class="col-md-4">
+          <label for="status" class="form-label">Status *</label>
+          <select class="form-select" id="status" name="status" required>
+            <% for (let i = 0; i < statuses.length; i++) { %>
+              <option value="<%= statuses[i] %>"><%= statuses[i] %></option>
+            <% } %>
+          </select>
+        </div>
+
+        <div class="col-md-4">
+          <label for="dateEarned" class="form-label">Date earned *</label>
+          <input type="date" class="form-control" id="dateEarned" name="dateEarned" required>
+        </div>
+        <div class="col-md-4">
+          <label for="expiryDate" class="form-label">Expiry date</label>
+          <input type="date" class="form-control" id="expiryDate" name="expiryDate">
+          <div class="form-text">Leave empty if it never expires.</div>
+        </div>
+        <div class="col-md-4">
+          <label for="credentialId" class="form-label">Credential ID</label>
+          <input type="text" class="form-control" id="credentialId" name="credentialId" placeholder="Optional">
+        </div>
+
+        <div class="col-12">
+          <label for="description" class="form-label">Description</label>
+          <!-- textarea so longer descriptions fit -->
+          <textarea class="form-control" id="description" name="description" rows="3"
+            placeholder="What does this certification cover?"></textarea>
+        </div>
+      </div>
+
+      <div class="form-buttons">
+        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save</button>
+        <a href="/certifications" class="btn btn-outline-secondary"><i class="fa-solid fa-xmark"></i> Cancel</a>
+      </div>
+    </form>
+  </div>
+</section>
+
+<%- include('../partials/footer.ejs') %>

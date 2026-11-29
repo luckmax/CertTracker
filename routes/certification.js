@@ -27,6 +27,48 @@ router.get('/', async (req, res, next) => {
 });
 
 /* Create */
+// shows the empty add form
+router.get('/add', async (req, res, next) => {
+  try {
+    res.render('certifications/add', {
+      title: 'Add Certification',
+      categories: categories,
+      statuses: statuses
+    });
+  }
+  catch (err) {
+    console.log(err);
+    next(err);
+  }
+});
+
+// saves the new certification when the form is submitted
+router.post('/add', async (req, res, next) => {
+  try {
+    let newCertification = new Certification({
+      "name": req.body.name,
+      "provider": req.body.provider,
+      "category": req.body.category,
+      "status": req.body.status,
+      "dateEarned": req.body.dateEarned,
+      "expiryDate": req.body.expiryDate || null,   // empty if it never expires
+      "credentialId": req.body.credentialId,
+      "description": req.body.description
+    });
+    await Certification.create(newCertification);
+    // go back to the list after saving
+    res.redirect('/certifications');
+  }
+  catch (err) {
+    console.log(err);
+    res.render('certifications/add', {
+      title: 'Add Certification',
+      categories: categories,
+      statuses: statuses,
+      error: 'Something went wrong. The certification was not saved.'
+    });
+  }
+});
 
 /* Update */
 
