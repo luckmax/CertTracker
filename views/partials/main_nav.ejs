@@ -1,0 +1,40 @@
+    <!-- navbar that shows on every page -->
+    <header class="site-header">
+      <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+          <!-- logo -->
+          <a class="navbar-brand" href="/">
+            <span class="brand-icon"><i class="fa-solid fa-award"></i></span>
+            Cert<span class="brand-accent">Track</span>
+          </a>
+          <!-- menu button for phones -->
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+            aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto">
+              <!-- the link for the page you're on gets highlighted -->
+              <li class="nav-item">
+                <a class="nav-link <% if (title == 'Home') { %>active<% } %>" href="/home">
+                  <i class="fa-solid fa-house"></i> Home
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link <% if (title == 'Certifications') { %>active<% } %>" href="/certifications">
+                  <i class="fa-solid fa-list"></i> Certifications
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link <% if (title == 'Add Certification') { %>active<% } %>" href="/certifications/add">
+                  <i class="fa-solid fa-circle-plus"></i> Add Certification
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- page content starts here -->
+    <main class="site-main">

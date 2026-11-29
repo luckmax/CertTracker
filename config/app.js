@@ -35,6 +35,9 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, '../public')));
 
+// lets my pages use bootstrap and font awesome from node_modules
+app.use(express.static(path.join(__dirname, '../node_modules')));
+
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
 

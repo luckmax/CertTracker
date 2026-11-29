@@ -1,3 +1,19 @@
-<h1><%= message %></h1>
-<h2><%= error.status %></h2>
-<pre><%= error.stack %></pre>
+<%- include('partials/header.ejs') %>
+<%- include('partials/main_nav.ejs') %>
+
+<!-- error page, like when a page doesn't exist (404) -->
+<!-- it has the navbar and footer so you're never stuck -->
+<section class="container page-section text-center">
+  <div class="error-box">
+    <i class="fa-solid fa-triangle-exclamation error-icon"></i>
+    <h1><%= error.status || '' %> <%= message %></h1>
+    <p>Sorry, something went wrong or this page doesn't exist.</p>
+    <a href="/" class="btn btn-primary"><i class="fa-solid fa-house"></i> Back to Home</a>
+    <!-- only shows the details while I'm testing on my laptop -->
+    <% if (error.stack) { %>
+      <pre class="error-stack"><%= error.stack %></pre>
+    <% } %>
+  </div>
+</section>
+
+<%- include('partials/footer.ejs') %>
