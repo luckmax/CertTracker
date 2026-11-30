@@ -4,8 +4,8 @@
 
 CertTrack is my Assignment 3 for INFR3120 – Web and Script Programming at Ontario Tech University. It's an online directory for keeping track of certifications, such as AWS, WHMIS, First Aid/CPR and Smart Serve. All the data is stored in a MongoDB Atlas database, and the site supports full CRUD, so you can **add, view, edit and delete** certifications from the web pages.
 
-- **Live site (Render):**
-- **GitHub repo:**
+- **Live site (Render):** https://certtracker-yeva.onrender.com
+- **GitHub repo:** https://github.com/luckmax/CertTracker
 - **Project plan:** [`CertTrack_Project_Plan.docx`](CertTrack_Project_Plan.docx) (my idea, goals, features, workflow diagram, data model and page designs)
 
 ## How to run it
@@ -158,6 +158,9 @@ These are the only bits of code that didn't come from class (about 10 lines tota
 I wrote the code for this project myself, using the class lectures and lecture code as my main reference. I used ChatGPT as a support tool in these ways:
 
 Planning: I discussed my idea and the pages and routes I planned to build.
+
 Debugging: when I got errors (for example, [a real error]), I asked what they meant and fixed my code myself.
+
 Explaining: I asked it to explain concepts I didn't fully understand, like [a real concept].
+
 Proofreading: I used it to check the wording of my README.
