@@ -6,7 +6,7 @@ let logger = require('morgan');
 
 let indexRouter = require('../routes/index');
 let certificationRouter = require('../routes/certification');
-
+let authRouter = require('../routes/auth');
 let app = express();
 
 
@@ -38,7 +38,29 @@ app.use(express.static(path.join(__dirname, '../public')));
 // lets my pages use bootstrap and font awesome from node_modules
 app.use(express.static(path.join(__dirname, '../node_modules')));
 
+// sessions so the site remembers who's logged in
+// the secret comes from .env
+let session = require('express-session');
+app.use(session({
+  secret: process.env.SESSION_SECRET,
+  saveUninitialized: false,
+  resave: false
+}));
+
+// set up passport (google and github login is in config/passport.js)
+let passport = require('./passport');
+app.use(passport.initialize());
+app.use(passport.session());
+
+// lets every page know who's logged in (for the navbar and buttons)
+app.use((req, res, next) => {
+  res.locals.user = req.user || null;
+  next();
+});
+
 app.use('/', indexRouter);
+app.use('/', authRouter);
+
 app.use('/certifications', certificationRouter);
 
 // catch 404 and forward to error handler

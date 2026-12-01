@@ -6,6 +6,15 @@ let Certification = require('../models/certification');
 const categories = ['IT & Cloud', 'Safety', 'Health', 'Hospitality', 'Trades', 'Other'];
 const statuses = ['Earned', 'In Progress', 'Expired'];
 
+
+// only lets logged-in users through
+// if they're not logged in, it sends them to the login page
+function requireAuth(req, res, next) {
+  if (!req.isAuthenticated()) {
+    return res.redirect('/login?message=Please log in to add, edit or delete certifications.');
+  }
+  next();
+}
 /* Read */
 // shows every certification in the database
 router.get('/', async (req, res, next) => {
@@ -28,7 +37,7 @@ router.get('/', async (req, res, next) => {
 
 /* Create */
 // shows the empty add form
-router.get('/add', async (req, res, next) => {
+router.get('/add', requireAuth, async (req, res, next) => {
   try {
     res.render('certifications/add', {
       title: 'Add Certification',
@@ -43,7 +52,7 @@ router.get('/add', async (req, res, next) => {
 });
 
 // saves the new certification when the form is submitted
-router.post('/add', async (req, res, next) => {
+router.post('/add', requireAuth, async (req, res, next) => {
   try {
     let newCertification = new Certification({
       "name": req.body.name,
@@ -73,7 +82,7 @@ router.post('/add', async (req, res, next) => {
 /* Update */
 
 // shows the edit form with the certification's info already filled in
-router.get('/edit/:id', async (req, res, next) => {
+router.get('/edit/:id', requireAuth, async (req, res, next) => {
   try {
     const id = req.params.id;   // the _id from the link
     const certToEdit = await Certification.findById(id);
@@ -91,7 +100,7 @@ router.get('/edit/:id', async (req, res, next) => {
 });
 
 // saves the changes to the same certification
-router.post('/edit/:id', async (req, res, next) => {
+router.post('/edit/:id', requireAuth, async (req, res, next) => {
   try {
     let id = req.params.id;
     let updatedCertification = Certification({
@@ -118,7 +127,7 @@ router.post('/edit/:id', async (req, res, next) => {
 
 // deletes the certification with this _id
 // the "are you sure?" pop-up happens before this, in public/Script/app.js
-router.get('/delete/:id', async (req, res, next) => {
+router.get('/delete/:id', requireAuth, async (req, res, next) => {
   try {
     let id = req.params.id;
     await Certification.deleteOne({ _id: id });
