@@ -25,11 +25,27 @@
                   <i class="fa-solid fa-list"></i> Certifications
                 </a>
               </li>
-              <li class="nav-item">
-                <a class="nav-link <% if (title == 'Add Certification') { %>active<% } %>" href="/certifications/add">
-                  <i class="fa-solid fa-circle-plus"></i> Add Certification
-                </a>
-              </li>
+                            <% if (user) { %>
+                <!-- only logged-in users see these -->
+                <li class="nav-item">
+                  <a class="nav-link <% if (title == 'Add Certification') { %>active<% } %>" href="/certifications/add">
+                    <i class="fa-solid fa-circle-plus"></i> Add Certification
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <span class="nav-link nav-user"><i class="fa-solid fa-circle-user"></i> <%= user.displayName %></span>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="/logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+                </li>
+              <% } else { %>
+                <!-- people who aren't logged in see a login button -->
+                <li class="nav-item">
+                  <a class="nav-link <% if (title == 'Login') { %>active<% } %>" href="/login">
+                    <i class="fa-solid fa-right-to-bracket"></i> Login
+                  </a>
+                </li>
+              <% } %>
             </ul>
           </div>
         </div>

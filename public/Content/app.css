@@ -479,3 +479,69 @@ h1, h2, h3 {
         margin: 4px 0 0;
     }
 }
+
+
+/* ---------- login page ---------- */
+.login-card {
+    max-width: 480px;
+    margin: 0 auto;
+    background-color: white;
+    border-radius: 14px;
+    padding: 35px;
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(11, 31, 51, 0.08);
+    border-top: 5px solid #E75D2A;
+}
+
+.login-icon {
+    font-size: 48px;
+    color: #1F4E79;
+    margin-bottom: 15px;
+}
+
+/* the two login buttons */
+.btn-login {
+    display: block;
+    width: 100%;
+    margin-top: 14px;
+    padding: 12px;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 17px;
+}
+
+.btn-google {
+    background-color: white;
+    color: #0B1F33;
+    border: 2px solid #D9E6F2;
+}
+
+.btn-google:hover {
+    border-color: #4F81BD;
+    color: #0B1F33;
+}
+
+.btn-google i {
+    color: #E75D2A;
+}
+
+.btn-github {
+    background-color: #0B1F33;
+    color: white;
+}
+
+.btn-github:hover {
+    background-color: #1F4E79;
+    color: white;
+}
+
+.login-note {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #6b7785;
+}
+
+/* the logged-in user's name in the navbar */
+.nav-user {
+    color: #F7F9FC !important;
+}

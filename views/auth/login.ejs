@@ -1,0 +1,36 @@
+<%- include('../partials/header.ejs') %>
+<%- include('../partials/main_nav.ejs') %>
+
+<!-- page title -->
+<section class="page-banner">
+  <div class="container">
+    <h1><i class="fa-solid fa-right-to-bracket"></i> Login</h1>
+    <p>Log in to add, edit or delete certifications.</p>
+  </div>
+</section>
+
+<section class="container page-section">
+  <div class="login-card">
+
+    <!-- message area (like when someone tries to add without logging in) -->
+    <% if (message.length > 0) { %>
+      <div class="alert alert-warning"><%= message %></div>
+    <% } %>
+
+    <i class="fa-solid fa-user-lock login-icon"></i>
+    <h2>Welcome to CertTrack</h2>
+    <p>Choose how you want to log in. Anyone can view the directory, but you need to log in to make changes.</p>
+
+    <!-- each button sends you to google or github to log in -->
+    <a href="/auth/google" class="btn btn-login btn-google">
+      <i class="fa-brands fa-google"></i> Login with Google
+    </a>
+    <a href="/auth/github" class="btn btn-login btn-github">
+      <i class="fa-brands fa-github"></i> Login with GitHub
+    </a>
+
+    <p class="login-note">We never see your password. Google and GitHub handle the login.</p>
+  </div>
+</section>
+
+<%- include('../partials/footer.ejs') %>

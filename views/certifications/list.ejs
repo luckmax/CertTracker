@@ -25,8 +25,16 @@
   <% } %>
 
   <!-- add button -->
-  <div class="toolbar">
-    <a href="/certifications/add" class="btn btn-primary"><i class="fa-solid fa-circle-plus"></i> Add Certification</a>
+    <div class="toolbar">
+    <% if (user) { %>
+      <a href="/certifications/add" class="btn btn-primary"><i class="fa-solid fa-circle-plus"></i> Add Certification</a>
+    <% } else { %>
+      <!-- people who aren't logged in can only look -->
+      <div class="alert alert-info mb-0">
+        <i class="fa-solid fa-lock"></i> You're viewing the directory as a guest.
+        <a href="/login">Log in with Google or GitHub</a> to add, edit or delete certifications.
+      </div>
+    <% } %>
   </div>
 
   <% if (CertList.length == 0) { %>
@@ -71,6 +79,7 @@
             </ul>
 
             <!-- edit and delete use the certification's _id in the link -->
+            <% if (user) { %>
             <div class="cert-actions">
               <a href="/certifications/edit/<%= CertList[count]._id %>" class="btn btn-outline-primary btn-sm">
                 <i class="fa-solid fa-pen-to-square"></i> Edit
@@ -80,6 +89,7 @@
                 <i class="fa-solid fa-trash-can"></i> Delete
               </a>
             </div>
+            <% } %>
           </article>
         </div>
       <% } %>
